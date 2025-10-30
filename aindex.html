@@ -1,0 +1,25 @@
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+
+function AnimeDetails() {
+  const { mal_id } = useParams();
+  const [anime, setAnime] = useState(null);
+  useEffect(() => {
+    fetch(`https://api.jikan.moe/v4/anime/${mal_id}`)
+      .then(res => res.json())
+      .then(data => setAnime(data.data));
+  }, [mal_id]);
+  if (!anime) return <p>Loading...</p>;
+  return (
+    <div>
+      <h1>{anime.title}</h1>
+      <img src={anime.images.jpg.image_url} alt={anime.title} />
+      <p>{anime.synopsis}</p>
+      <p>Episodes: {anime.episodes}</p>
+      <p>Score: {anime.score}</p>
+      {/* Add reviews, user favorites, etc. */}
+    </div>
+  );
+}
+
+export default AnimeDetails;
